@@ -10,6 +10,9 @@ class EntryTest(unittest.TestCase):
         self.assertTrue(main.TEXT.strip())
         self.assertNotIn("\n", main.TEXT)
 
+    def test_single_line(self):
+        self.assertEqual(main.TEXT.count("."), 2)
+
     def test_output_written(self):
         main.main()
         self.assertEqual(Path("/output/entry.txt").read_text(encoding="utf-8"), main.TEXT)
